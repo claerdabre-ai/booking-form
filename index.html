@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BOOK Ordering Form</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#ede7f6;
+    padding:20px;
+}
+
+.container{
+    width:900px;
+    margin:auto;
+}
+
+/* CARD */
+.card{
+    background:white;
+    padding:35px 30px;
+    margin-bottom:28px;
+    border-radius:10px;
+    box-shadow:0 1px 3px rgba(0,0,0,0.15);
+}
+
+/* SECTION HEADER */
+.section-wrapper{
+    padding:0;
+    overflow:hidden;
+}
+
+.section-header{
+    background:#673ab7;
+    color:white;
+    padding:18px 25px;
+    font-size:22px;
+    font-weight:bold;
+    width:220px;
+    border-top-left-radius:10px;
+    border-bottom-right-radius:10px;
+}
+
+/* MAIN TITLE */
+.header{
+    border-top:8px solid #673ab7;
+}
+
+h1{
+    font-size:34px;
+    font-weight:normal;
+}
+
+/* LABELS */
+label{
+    display:block;
+    font-size:22px;
+    margin-bottom:35px;
+}
+
+/* OPTIONS */
+.option{
+    font-size:18px;
+    margin:32px 0;
+}
+
+.option input{
+    width:22px;
+    height:22px;
+    margin-right:12px;
+}
+
+/* INPUTS */
+input[type="text"],
+textarea{
+    width:50%;
+    border:none;
+    border-bottom:1px solid #999;
+    font-size:18px;
+    padding:10px 0;
+    outline:none;
+    background:transparent;
+}
+
+textarea{
+    width:85%;
+    min-height:40px;
+    resize:none;
+}
+
+/* QUESTION TITLE */
+.question-title{
+    font-size:22px;
+    margin-bottom:45px;
+}
+
+/* REQUIRED */
+.required{
+    color:red;
+}
+
+/* BILLING */
+.billing-option{
+    display:flex;
+    align-items:center;
+    margin:30px 0;
+    font-size:18px;
+}
+
+.billing-option input{
+    width:22px;
+    height:22px;
+    margin-right:15px;
+}
+
+/* PARAGRAPH */
+p{
+    font-size:18px;
+    line-height:1.8;
+    margin-bottom:50px;
+}
+
+/* DRAG DOTS */
+.drag-dots{
+    text-align:center;
+    color:#aaa;
+    font-size:22px;
+    margin-bottom:20px;
+}
+
+/* TOP SECTION */
+.top-flex{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+}
+
+.top-title{
+    font-size:22px;
+    margin-bottom:35px;
+}
+
+.top-desc{
+    color:#666;
+    font-size:18px;
+}
+
+.top-icons{
+    font-size:34px;
+    color:#666;
+    display:flex;
+    gap:25px;
+}
+
+/* BUTTON */
+button{
+    background:#673ab7;
+    color:white;
+    padding:12px 28px;
+    border:none;
+    border-radius:6px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+<form id="bookingForm">
+
+<div class="container">
+
+    <!-- SECTION 1 -->
+    <div class="card section-wrapper">
+
+        <div class="section-header">
+            Section 1 of 3
+        </div>
+
+    </div>
+
+    <!-- FORM TITLE -->
+    <div class="card header">
+
+        <h1>BOOK Ordering Form</h1>
+
+    </div>
+
+   <!-- BOOK TYPE -->
+<div class="card">
+
+    <label>
+        Book Type <span class="required">*</span>
+    </label>
+
+    <div class="option">
+
+        <input 
+            type="radio"
+            name="booktype"
+            onclick="showPackageSection()"
+        >
+
+        Package Book
+
+    </div>
+
+    <div class="option">
+
+        <input 
+            type="radio"
+            name="booktype"
+            onclick="showSelectiveSection()"
+        >
+
+        Selective Book
+
+    </div>
+
+</div>
+<!-- SALES PERSON -->
+<div class="card">
+
+    <label>
+        Sales Person Name
+        <span class="required">*</span>
+    </label>
+
+    <input 
+        type="text"
+        id="salesInput"
+        list="salesPersons"
+        placeholder="Type sales person ID or name..."
+    >
+
+    <datalist id="salesPersons"></datalist>
+
+</div>
+
+   <!-- CUSTOMER -->
+<div class="card">
+
+    <label>
+        Customer Name
+        <span class="required">*</span>
+    </label>
+
+    <input 
+        type="text"
+        id="customerInput"
+        list="customerList"
+        placeholder="Type customer code or customer name..."
+    >
+
+    <datalist id="customerList"></datalist>
+
+</div>
+  <!-- PACKAGE SECTION -->
+<div id="packageSection" style="display:none;">
+    <div class="card section-wrapper">
+
+        <div class="section-header">
+            Section 2 of 3
+        </div>
+
+    </div>
+
+    <!-- PACKAGE BOOK -->
+    <div class="card">
+
+        <div class="top-title">
+            Package Book
+        </div>
+
+       
+
+    </div>
+
+    <!-- YEAR -->
+    <div class="card">
+
+        <div class="question-title">
+            Year <span class="required">*</span>
+        </div>
+
+        <div class="option">
+            <input type="radio" name="year">
+            2024
+        </div>
+
+        <div class="option">
+            <input type="radio" name="year">
+            2025
+        </div>
+
+        <div class="option">
+            <input type="radio" name="year">
+            2026
+        </div>
+
+    </div>
+
+    <!-- QUANTITY -->
+    <div class="card">
+
+        <div class="question-title">
+            Quantity <span class="required">*</span>
+        </div>
+
+        <input 
+            type="text"
+            placeholder="Short-answer text"
+        >
+
+    </div>
+
+   <!-- BILLING OPTION -->
+<div class="card">
+
+    <label>
+        Billing Option
+        <span class="required">*</span>
+    </label>
+
+    <!-- DISCOUNT -->
+    <div class="billing-option">
+        <input 
+            type="radio" 
+            name="billing"
+            onclick="showDiscountOptions(); hideAmountBox();"
+        >
+        Discount (%)
+    </div>
+
+    <!-- DISCOUNT TEXTBOX -->
+<div 
+    id="discountOptions" 
+    style="
+        display:none;
+        margin-left:40px;
+        margin-top:20px;
+    "
+>
+
+    <input 
+        type="text"
+        placeholder="Enter Discount %"
+        style="
+            width:250px;
+            border:none;
+            border-bottom:1px solid #999;
+            font-size:18px;
+            padding:10px 0;
+            outline:none;
+            background:transparent;
+        "
+    >
+
+</div>
+
+    <!-- FOC -->
+    <div class="billing-option">
+        <input 
+            type="radio" 
+            name="billing"
+            onclick="hideDiscountOptions(); hideAmountBox();"
+        >
+        FOC
+    </div>
+
+    <!-- FULL BILL -->
+    <div class="billing-option">
+        <input 
+            type="radio" 
+            name="billing"
+            onclick="hideDiscountOptions(); hideAmountBox();"
+        >
+        Full Bill
+    </div>
+
+    <!-- CERTAIN AMT BILL -->
+    <div class="billing-option">
+        <input 
+            type="radio" 
+            name="billing"
+            onclick="showAmountBox(); hideDiscountOptions();"
+        >
+        Certain Amt Bill
+    </div>
+
+    <!-- AMOUNT TEXTBOX -->
+    <div 
+        id="amountBox"
+        style="
+            display:none;
+            margin-left:40px;
+            margin-top:20px;
+        "
+    >
+
+        <input 
+            type="text"
+            placeholder="Enter Amount"
+            style="
+                width:250px;
+                border:none;
+                border-bottom:1px solid #999;
+                font-size:18px;
+                padding:10px 0;
+                outline:none;
+                background:transparent;
+            "
+        >
+
+    </div>
+
+</div>
+   
+    <!-- COMMENT -->
+    <div class="card">
+
+        <label>Comment</label>
+
+        <p>
+            Use this field for special instructions
+            (e.g., dispatch to different address).
+        </p>
+
+        <input 
+            type="text"
+ placeholder="Long-answer text">
+
+    </div>
+
+    <!-- APPROVED -->
+    <div class="card">
+
+        <label>
+            Approved By (Authorized Email Only)
+        </label>
+    <input 
+        type="text"
+        value="kunald@ddecor.com"
+        readonly
+        style="
+            background:#f5f5f5;
+            color:#555;
+            cursor:not-allowed;
+        "
+    >
+
+    <p style="
+        margin-top:15px;
+        font-size:15px;
+        color:#777;
+    ">
+        Only this authorized approver is valid.
+    </p>
+
+</div>
+
+</div>
+
+
+  <!-- SELECTIVE SECTION -->
+<div id="selectiveSection" style="display:none;">
+    <div class="card section-wrapper">
+
+
+        <div class="section-header">
+            Section 3 of 3
+        </div>
+
+    </div>
+
+    <!-- SELECTIVE BOOK -->
+    <div class="card">
+
+        <div class="top-title">
+            Selective Book
+        </div>
+
+    </div>
+
+    <!-- YEAR -->
+    <div class="card">
+
+        <div class="question-title">
+            Year <span class="required">*</span>
+        </div>
+
+        <div class="option">
+            <input 
+                type="radio" 
+                name="selectiveYear"
+                value="2024"
+                onclick="updateBookList(); goToBooks();"
+            >
+            2024
+        </div>
+
+        <div class="option">
+            <input 
+                type="radio" 
+                name="selectiveYear"
+                value="2025"
+                onclick="updateBookList(); goToBooks();"
+            >
+            2025
+        </div>
+
+        <div class="option">
+            <input 
+                type="radio" 
+                name="selectiveYear"
+                value="2026"
+                onclick="updateBookList(); goToBooks();"
+            >
+            2026
+        </div>
+
+    </div>
+
+    <!-- BOOK NAME -->
+    <div class="card" id="bookSection">
+
+        <div class="question-title">
+            Book Name <span class="required">*</span>
+        </div>
+
+        <input 
+            type="text"
+            id="bookInput"
+            list="bookList"
+            placeholder="Start typing book name..."
+        >
+
+        <datalist id="bookList"></datalist>
+
+    </div>
+
+    <!-- QUANTITY -->
+    <div class="card">
+
+        <div class="question-title">
+            Quantity <span class="required">*</span>
+        </div>
+
+        <input 
+            type="text"
+            placeholder="Short-answer text"
+        >
+
+    </div>
+
+    <!-- DISCOUNT -->
+    <div class="card">
+
+        <div class="question-title">
+            Discount <span class="required">*</span>
+        </div>
+
+        <input 
+            type="text"
+            placeholder="Short-answer text"
+        >
+
+    </div>
+
+    <!-- COMMENT -->
+    <div class="card">
+
+        <div class="question-title">
+            Comment
+        </div>
+
+        <p>
+            Use this field for special instructions
+            (e.g., dispatch to different address – mention full address).
+        </p>
+
+        <input 
+            type="text"
+            placeholder="Long-answer text"
+        >
+
+    </div>
+
+    <!-- APPROVED -->
+    <div class="card">
+
+        <div class="question-title">
+            Approved by
+        </div>
+
+        <input 
+            type="text"
+            value="kunald@ddecor.com"
+            readonly
+            style="
+                background:#f5f5f5;
+                color:#555;
+                cursor:not-allowed;
+            "
+        >
+
+    </div>
+
+</div>
+
+<!-- SUBMIT -->
+<div class="card" style="
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+">
+
+    <button type="submit">
+        Submit
+    </button>
+
+    <span 
+        onclick="
+            document.getElementById('bookingForm').reset();
+            hideDiscountOptions();
+            hideAmountBox();
+            document.getElementById('packageSection').style.display='none';
+            document.getElementById('selectiveSection').style.display='none';
+        "
+        style="
+            color:#673ab7;
+            font-size:16px;
+            cursor:pointer;
+        "
+    >
+        Clear form
+    </span>
+
+</div>
+
+
+  </form>
+
+
+
+<script>
+
+/* =========================
+   PACKAGE / SELECTIVE SECTION
+========================= */
+
+function showPackageSection() {
+
+    document.getElementById(
+        "packageSection"
+    ).style.display = "block";
+
+    document.getElementById(
+        "selectiveSection"
+    ).style.display = "none";
+
+}
+
+function showSelectiveSection() {
+  document.getElementById(
+        "selectiveSection"
+    ).style.display = "block";
+
+    document.getElementById(
+        "packageSection"
+    ).style.display = "none";
+
+   }
+
+/* =========================
+   DISCOUNT SECTION
+========================= */
+
+function showDiscountOptions() {
+
+    document.getElementById(
+        "discountOptions"
+    ).style.display = "block";
+
+}
+
+function hideDiscountOptions() {
+
+    document.getElementById(
+        "discountOptions"
+    ).style.display = "none";
+
+}
+
+/* =========================
+   AMOUNT BOX
+========================= */
+
+function showAmountBox() {
+
+    document.getElementById(
+        "amountBox"
+    ).style.display = "block";
+
+}
+
+function hideAmountBox() {
+
+    document.getElementById(
+        "amountBox"
+    ).style.display = "none";
+
+}
+
+/* =========================
+   SALES PERSON LIST
+========================= */
+
+/* =========================
+   LOAD EXCEL DATA
+========================= */
+
+async function loadExcelData() {
+
+    const response = await fetch(
+        "Customer &  Sales Person List.xlsx"
+    );
+
+    const arrayBuffer = await response.arrayBuffer();
+
+    const workbook = XLSX.read(arrayBuffer, {
+
+        type: "array"
+
+    });
+
+    /* CUSTOMER SHEET */
+
+    const customerSheet = workbook.Sheets[
+        "Cust. List"
+    ];
+
+    const customerData = XLSX.utils.sheet_to_json(
+        customerSheet
+    );
+
+    const customerList = document.getElementById(
+        "customerList"
+    );
+
+    customerData.forEach(customer => {
+
+        const option = document.createElement(
+            "option"
+        );
+
+        option.value =
+            customer["Customer Code"]
+            + " - " +
+            customer["Customer Name"];
+
+        customerList.appendChild(option);
+
+    });
+
+    /* SALES PERSON SHEET */
+
+    const salesSheet = workbook.Sheets[
+        "Sales person List"
+    ];
+
+    const salesData = XLSX.utils.sheet_to_json(
+        salesSheet
+    );
+
+    const salesList = document.getElementById(
+        "salesPersons"
+    );
+
+    salesData.forEach(person => {
+
+        const option = document.createElement(
+            "option"
+        );
+
+        option.value =
+            person["Sales Person ID"]
+            + " - " +
+            person["Name 1"];
+
+        salesList.appendChild(option);
+
+    });
+
+}
+
+loadExcelData();
+
+/* =========================
+   BOOK LIST YEARWISE
+========================= */
+
+function updateBookList() {
+
+    const selectedYear = document.querySelector(
+        'input[name="selectiveYear"]:checked'
+    );
+
+    if(!selectedYear) return;
+
+    const year = selectedYear.value;
+
+    const datalist = document.getElementById(
+        "bookList"
+    );
+
+    datalist.innerHTML = "";
+
+    let books = [];
+
+    /* 2024 BOOKS */
+
+    if(year === "2024") {
+
+        books = [
+
+             "SB2100008-Book - Melange Collection",
+"SB2100009-Book - Luxe Boucle Collection",
+"SB2100010-Book - Saxon Collection",
+"SB2100011-Book - Satina Collection",
+"SB2100012-Book - Myth Collection",
+"SB2100013-Book - Locomotion",
+"SB2100014-Book - Earthen",
+"SB2100015-Book - Raffles",
+"SB2100016-Book - MATTE JACQUARDS I",
+"SB2100017-Book - MATTE JACQUARDS II",
+"SB2100018-Book - Serai",
+"SB2100019-Book - Earthwild",
+"SB2100020-Book - Esperance Wide",
+"SB2100021-Book - RITZ",
+"SB2100022-Book - Graphic Textures",
+"SB2100023-Book - THE WHITE WINDOW",
+"SB2100024-Book - NATURAL ESSENCE",
+"SB2100025-Book - ROSEWOOD",
+"SB2100026-ECO DIMOUT TEXTURES",
+"SB2100027-BUDGET BLACKOUT",
+"SB2100028-KNOCKOUT",
+"SB2100029-DAYDREAM",
+"SB2100030-MYSTIQUE",
+"SB2100031-SERENE SHEERS",
+"SB2100032-LUMINARA",
+"SB2100033-EDITION - I",
+"SB2100034-EDITION - II",
+"SB2100035-CONTRACT",
+"SB2100036-Tundra + Boucle",
+"SB2100038-MICHELIN WIDE"
+        ];
+
+    }
+
+    /* 2025 BOOKS */
+
+    else if(year === "2025") {
+
+        books = [
+
+          "SB2100048-Book- MOONLIGHT",
+"SB2100049-Book - VERANDA",
+"SB2100050-Book - HOUSE BOUCLES",
+"SB2100051-Book - MAJESTIC",
+"SB2100052-Book - NATURAL JACQUARDS",
+"SB2100053-Book - OMEGA",
+"SB2100054-Book - LUNAR",
+"SB2100055-Book - MODERN TEXTURES",
+"SB2100056-Book - ECO BOUCLE SHEERS",
+"SB2100057-Book - INTEGRA",
+"SB2100058-Book - RUSSEL",
+"SB2100059-Book - LUSTRE",
+"SB2100060-Book- DIMOUT BLOOM",
+"SB2100061-Book- HERITAGE PRINTS",
+"SB2100062-Book- CHECKMATE",
+"SB2100063-Book- BUDGET JACQUARDS",
+"SB2100064-Book- MINIMALIST WIDE",
+"SB2100065-Book-MAYFAIR",
+"SB2100066-Book-ZEN",
+"SB2100067-Book-MAGNOLIA",
+"SB2100068-Book-METALLIC SATINS",
+"SB2100069-Book-MIST",
+"SB2100070-Book-ZODIAC",
+"SB2100071-Book-SKYLINE",
+"SB2100073-Book- SUNRISE",
+"SB2100072-HANGER- INTEGRA",
+"SB2100074-Book-GARDENIA",
+"SB2100088-Book - MATTE JACQUARDS III",
+"SB2100094-Book- MADISON",
+"SB2100095-Book- FABLES",
+"SB2100096-Book- LUXE VELVETS",
+"SB2100097-Book- TRIMLINE",
+"SB2100114-Book- AMAYA"
+
+        ];
+
+    }
+
+    /* 2026 BOOKS */
+
+    else if(year === "2026") {
+
+        books = [
+
+          "SB2100092-Book- ALPEN",
+"SB2100093-Book- GRIT",
+"SB2100117-Book - LINO SHEERS",
+"SB2100118-Book- SATINA TEXTURES",
+"SB2100119-Book- BOUCLETTE",
+"SB2100120-Book- CARTIER",
+"SB2100121-Book- CONTEMPORARY JACQUARDS - I",
+"SB2100122-BOOK-CONTEMPORARY JACQUARDS - II",
+"SB2100123-Book- BALLERINA",
+"SB2100124-Book- CARLTON",
+"SB2100217-BOOK - BENCHMARK",
+"SB2100218-BOOK FLORA AND FAUNA",
+"SB2100251-BOOK CLIFDEN (2026-27 BOOKS SUBSCRIPTION)",
+"SB2100252-BOOK SLEEK SATIN",
+"SB2100253-BOOK ARTEA"
+        ];
+
+    }
+
+    books.forEach(function(book){
+
+        const option = document.createElement(
+            "option"
+        );
+
+        option.value = book;
+
+        datalist.appendChild(option);
+
+    });
+
+}
+
+/* =========================
+   AUTO SCROLL TO BOOK SECTION
+========================= */
+
+function goToBooks() {
+
+    document
+        .getElementById("bookSection")
+        .scrollIntoView({
+
+            behavior: "smooth"
+
+        });
+
+}
+
+/* =========================
+   CLEAR FORM
+========================= */
+
+function clearFormData() {
+
+    document.getElementById(
+        "bookingForm"
+    ).reset();
+
+    hideDiscountOptions();
+
+    hideAmountBox();
+
+    document.getElementById(
+        "packageSection"
+    ).style.display = "none";
+
+    document.getElementById(
+        "selectiveSection"
+    ).style.display = "none";
+
+    document.getElementById(
+        "bookList"
+    ).innerHTML = "";
+
+}
+
+</script>
+
+</body>
+</html>
